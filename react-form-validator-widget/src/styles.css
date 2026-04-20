@@ -1,0 +1,105 @@
+:root {
+  --rfv-primary-color: #6366f1;
+  --rfv-error-color: #ef4444;
+  --rfv-success-color: #22c55e;
+  --rfv-text-color: #1f2937;
+  --rfv-label-color: #4b5563;
+  --rfv-input-bg: #ffffff;
+  --rfv-input-border: #d1d5db;
+  --rfv-input-focus: #6366f1;
+  --rfv-placeholder-color: #9ca3af;
+  --rfv-border-radius: 8px;
+  --rfv-transition-speed: 0.3s;
+}
+
+.rfv-form-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  width: 100%;
+}
+
+.rfv-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  position: relative;
+}
+
+.rfv-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--rfv-label-color);
+}
+
+.rfv-input {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--rfv-input-border);
+  border-radius: var(--rfv-border-radius);
+  background-color: var(--rfv-input-bg);
+  color: var(--rfv-text-color);
+  font-size: 1rem;
+  transition: border-color var(--rfv-transition-speed), box-shadow var(--rfv-transition-speed);
+  outline: none;
+}
+
+.rfv-input:focus {
+  border-color: var(--rfv-input-focus);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+}
+
+.rfv-input.rfv-error {
+  border-color: var(--rfv-error-color);
+  animation: rfv-shake 0.4s cubic-bezier(.36,.07,.19,.97) both;
+}
+
+.rfv-input.rfv-error:focus {
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2);
+}
+
+.rfv-error-message {
+  color: var(--rfv-error-color);
+  font-size: 0.75rem;
+  margin-top: 0.25rem;
+  min-height: 1rem;
+  opacity: 0;
+  transform: translateY(-5px);
+  transition: opacity var(--rfv-transition-speed), transform var(--rfv-transition-speed);
+}
+
+.rfv-error-message.rfv-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.rfv-submit-btn {
+  padding: 0.75rem 1.5rem;
+  background-color: var(--rfv-primary-color);
+  color: white;
+  border: none;
+  border-radius: var(--rfv-border-radius);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--rfv-transition-speed), transform 0.1s;
+}
+
+.rfv-submit-btn:hover {
+  filter: brightness(1.1);
+}
+
+.rfv-submit-btn:active {
+  transform: scale(0.98);
+}
+
+.rfv-submit-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+@keyframes rfv-shake {
+  10%, 90% { transform: translate3d(-1px, 0, 0); }
+  20%, 80% { transform: translate3d(2px, 0, 0); }
+  30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+  40%, 60% { transform: translate3d(4px, 0, 0); }
+}
